@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术架构 - 币安萌芽俱乐部</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f9fafb;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1rem 2rem;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 2rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #10b981;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1 {
+            color: #1f2937;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        .tech-section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0.75rem;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .tech-section h2 {
+            color: #3b82f6;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tech-section p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .tech-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .tech-item {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .tech-item strong {
+            color: #3b82f6;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-item .version {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .code-block strong {
+            color: #10b981;
+        }
+
+        .architecture-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+            border: 2px dashed #3b82f6;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0.5rem;
+            line-height: 1.8;
+        }
+
+        .stats-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0.5rem;
+        }
+
+        .stats-box strong {
+            color: #3b82f6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6b7280;
+            border-top: 1px solid #e5e7eb;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .tech-section h2 {
+                font-size: 1.3rem;
+            }
+
+            .tech-list {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between;">
+            <a href="index.html" class="logo">🌱 萌芽俱乐部</a>
+            <div>
+                <a href="index.html">首页</a>
+                <a href="features.html">功能</a>
+                <a href="tech.html">技术</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>🏗️ 技术架构</h1>
+
+        <!-- 前端技术 -->
+        <div class="tech-section">
+            <h2>💻 前端技术栈</h2>
+            <p>现代化的前端框架和工具，确保最佳用户体验。</p>
+            <ul class="tech-list">
+                <li class="tech-item">
+                    <strong>Next.js</strong>
+                    <div class="version">v14.2.0 - 全栈框架</div>
+                </li>
+                <li class="tech-item">
+                    <strong>React</strong>
+                    <div class="version">v18 - UI 库</div>
+                </li>
+                <li class="tech-item">
+                    <strong>TypeScript</strong>
+                    <div class="version">v5 - 类型安全</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Tailwind CSS</strong>
+                    <div class="version">v3.4.1 - 样式框架</div>
+                </li>
+                <li class="tech-item">
+                    <strong>React Markdown</strong>
+                    <div class="version">用于 Markdown 渲染</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Remark GFM</strong>
+                    <div class="version">GitHub 风格 Markdown</div>
+                </li>
+            </ul>
+            <div class="stats-box">
+                <strong>特点：</strong> 零 JavaScript 运行时优化、SSR、ISR、完整类型检查
+            </div>
+        </div>
+
+        <!-- 后端技术 -->
+        <div class="tech-section">
+            <h2>⚙️ 后端技术栈</h2>
+            <p>可靠的后端基础设施和数据处理。</p>
+            <ul class="tech-list">
+                <li class="tech-item">
+                    <strong>Next.js API Routes</strong>
+                    <div class="version">38 个 REST 端点</div>
+                </li>
+                <li class="tech-item">
+                    <strong>TypeScript</strong>
+                    <div class="version">严格模式检查</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Node.js</strong>
+                    <div class="version">v18+ 运行时</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Supabase SDK</strong>
+                    <div class="version">数据库和认证</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Axios</strong>
+                    <div class="version">HTTP 客户端</div>
+                </li>
+            </ul>
+            <div class="stats-box">
+                <strong>特点：</strong> 无状态设计、原生 TypeScript、权限验证、错误处理
+            </div>
+        </div>
+
+        <!-- 数据库 -->
+        <div class="tech-section">
+            <h2>🗄️ 数据库架构</h2>
+            <p>PostgreSQL 数据库，托管在 Supabase，支持行级安全。</p>
+            <ul class="tech-list">
+                <li class="tech-item">
+                    <strong>PostgreSQL</strong>
+                    <div class="version">数据库引擎</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Row Level Security</strong>
+                    <div class="version">细粒度权限</div>
+                </li>
+                <li class="tech-item">
+                    <strong>11 张数据表</strong>
+                    <div class="version">完整的数据模型</div>
+                </li>
+                <li class="tech-item">
+                    <strong>7 个 SQL 函数</strong>
+                    <div class="version">业务逻辑处理</div>
+                </li>
+                <li class="tech-item">
+                    <strong>自动时间戳</strong>
+                    <div class="version">created_at, updated_at</div>
+                </li>
+            </ul>
+            <div class="code-block">
+<strong>数据表列表：</strong>
+1. users - 用户账户和角色
+2. profiles - 用户档案扩展信息
+3. posts - 文章内容
+4. comments - 评论
+5. bjc_balance - 积分余额
+6. points_log - 积分流水
+7. shop_items - 虚拟商城物品
+8. user_inventory - 用户拥有的物品
+9. moderation_log - 审核日志
+10. announcements - 系统公告
+11. external_feed_items - 自动获取的新闻
+            </div>
+            <div class="stats-box">
+                <strong>特点：</strong> 自动认证集成、实时功能、完整的 RLS 策略
+            </div>
+        </div>
+
+        <!-- AI/ML 服务 -->
+        <div class="tech-section">
+            <h2>🤖 AI 服务集成</h2>
+            <p>阿里云通义千问模型，用于内容审核和改写。</p>
+            <ul class="tech-list">
+                <li class="tech-item">
+                    <strong>Alibaba Qwen</strong>
+                    <div class="version">大语言模型</div>
+                </li>
+                <li class="tech-item">
+                    <strong>内容审核</strong>
+                    <div class="version">实时违规检测</div>
+                </li>
+                <li class="tech-item">
+                    <strong>内容改写</strong>
+                    <div class="version">青少年友好化</div>
+                </li>
+                <li class="tech-item">
+                    <strong>分类标签生成</strong>
+                    <div class="version">自动内容分类</div>
+                </li>
+            </ul>
+            <div class="code-block">
+<strong>审核分级：</strong>
+- safe (安全)
+- warning (警告)
+- violation (违规)
+
+<strong>应用场景：</strong>
+- 文章发布前审核
+- 评论实时验证
+- 自动获取内容改写
+- 用户举报处理
+            </div>
+            <div class="stats-box">
+                <strong>特点：</strong> API 密钥安全存储、请求日志、成本优化
+            </div>
+        </div>
+
+        <!-- 认证和授权 -->
+        <div class="tech-section">
+            <h2>🔐 认证和授权</h2>
+            <p>基于 Supabase Auth 和角色的访问控制。</p>
+            <ul class="tech-list">
+                <li class="tech-item">
+                    <strong>Supabase Auth</strong>
+                    <div class="version">邮箱密码认证</div>
+                </li>
+                <li class="tech-item">
+                    <strong>RBAC 系统</strong>
+                    <div class="version">4 个用户角色</div>
+                </li>
+                <li class="tech-item">
+                    <strong>JWT Token</strong>
+                    <div class="version">无状态授权</div>
+                </li>
+                <li class="tech-item">
+                    <strong>RLS 策略</strong>
+                    <div class="version">数据库级权限</div>
+                </li>
+            </ul>
+            <div class="code-block">
+<strong>用户角色：</strong>
+1. user (普通用户)
+   - 阅读文章、发表评论、参与排行榜
+
+2. author (作者)
+   - 发布文章、进行审核前编辑
+
+3. moderator (版主)
+   - 审核文章、处理用户举报
+
+4. admin (管理员)
+   - 全系统权限、管理后台
+            </div>
+            <div class="stats-box">
+                <strong>特点：</strong> 细粒度权限、组件级保护、API 级验证
+            </div>
+        </div>
+
+        <!-- 部署和托管 -->
+        <div class="tech-section">
+            <h2>☁️ 部署和托管</h2>
+            <p>完整的现代云基础设施。</p>
+            <ul class="tech-list">
+                <li class="tech-item">
+                    <strong>Vercel</strong>
+                    <div class="version">前端和 API 托管</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Supabase</strong>
+                    <div class="version">数据库托管</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Vercel Cron</strong>
+                    <div class="version">定时任务触发</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Git 自动部署</strong>
+                    <div class="version">GitHub 集成</div>
+                </li>
+                <li class="tech-item">
+                    <strong>CDN</strong>
+                    <div class="version">全球边缘加速</div>
+                </li>
+            </ul>
+            <div class="architecture-box">
+<strong>部署流程：</strong><br>
+本地开发 → Git Push → GitHub → Webhook → Vercel<br>
+↓<br>
+自动构建 → 类型检查 → 部署到生产 → DNS 更新 → 全球 CDN 同步<br>
+↓<br>
+生产 URL: binance-sprout-next.vercel.app
+            </div>
+            <div class="stats-box">
+                <strong>特点：</strong> 零停机部署、自动 SSL、环境变量管理
+            </div>
+        </div>
+
+        <!-- 开发工具 -->
+        <div class="tech-section">
+            <h2>🛠️ 开发工具和工作流</h2>
+            <p>完整的现代开发工具链。</p>
+            <ul class="tech-list">
+                <li class="tech-item">
+                    <strong>VS Code</strong>
+                    <div class="version">编辑器</div>
+                </li>
+                <li class="tech-item">
+                    <strong>TypeScript ESLint</strong>
+                    <div class="version">代码质量</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Prettier</strong>
+                    <div class="version">代码格式化</div>
+                </li>
+                <li class="tech-item">
+                    <strong>Git</strong>
+                    <div class="version">版本控制</div>
+                </li>
+                <li class="tech-item">
+                    <strong>npm/yarn</strong>
+                    <div class="version">包管理</div>
+                </li>
+            </ul>
+            <div class="code-block">
+<strong>核心命令：</strong>
+npm run dev       # 本地开发服务器
+npm run build     # 生产构建
+npm run start     # 生产服务器
+npm run lint      # 代码检查
+            </div>
+        </div>
+
+        <!-- 项目统计 -->
+        <div class="tech-section">
+            <h2>📊 项目规模统计</h2>
+            <p>代码库和功能的完整概览。</p>
+            <div class="stats-box">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                    <div>
+                        <strong>代码行数</strong><br>
+                        ~2,900 行（不含依赖）
+                    </div>
+                    <div>
+                        <strong>功能模块</strong><br>
+                        12 个完整模块
+                    </div>
+                    <div>
+                        <strong>API 端点</strong><br>
+                        38 个 REST 端点
+                    </div>
+                    <div>
+                        <strong>数据表</strong><br>
+                        11 张关系表
+                    </div>
+                    <div>
+                        <strong>SQL 函数</strong><br>
+                        7 个业务函数
+                    </div>
+                    <div>
+                        <strong>React 组件</strong><br>
+                        8 个高质量组件
+                    </div>
+                    <div>
+                        <strong>完成度</strong><br>
+                        85% ✅
+                    </div>
+                    <div>
+                        <strong>提交次数</strong><br>
+                        142 个文件
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 安全特性 -->
+        <div class="tech-section">
+            <h2>🔒 安全特性</h2>
+            <p>企业级的安全防护措施。</p>
+            <ul class="tech-list">
+                <li class="tech-item">
+                    <strong>环境变量</strong>
+                    <div class="version">敏感数据隔离</div>
+                </li>
+                <li class="tech-item">
+                    <strong>API 验证</strong>
+                    <div class="version">所有端点检查权限</div>
+                </li>
+                <li class="tech-item">
+                    <strong>输入验证</strong>
+                    <div class="version">防止注入攻击</div>
+                </li>
+                <li class="tech-item">
+                    <strong>HTTPS</strong>
+                    <div class="version">传输加密</div>
+                </li>
+                <li class="tech-item">
+                    <strong>RLS 策略</strong>
+                    <div class="version">数据库级安全</div>
+                </li>
+            </ul>
+            <div class="code-block">
+<strong>安全检查清单：</strong>
+✅ 删除敏感文件 (create-admin.ps1)
+✅ Git 历史清理 (filter-branch)
+✅ API 密钥更换
+✅ 管理员权限检查
+✅ 环境变量隔离
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <a href="index.html">← 返回首页</a> | 
+        <a href="https://github.com/pxwong924-arch/binance-sprout-next" target="_blank">查看源码</a>
+    </footer>
+</body>
+</html>
